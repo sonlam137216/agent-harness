@@ -1,0 +1,49 @@
+import { appendFileSync } from 'node:fs';
+import { InMemorySpanExporter } from '@opentelemetry/sdk-trace-base';
+import { InMemorySessionStore } from '../../dist/src/session/in-memory-session-store.js';
+
+// Local, best-effort observation only: never change results or exported spans.
+// No environment values, headers, provider payloads or source contents are logged.
+const outputIndex = process.argv.indexOf('--output');
+const destination = `${process.argv[outputIndex + 1]}.diagnostics.jsonl`;
+const allowedAttribute = /^(session\.id|turn\.id|model_call\.id|tool_call\.id|tool\.name|tool\.result_outcome|error\.type|success|loop\.|iteration|context\.|input_tokens|output_tokens|stop_reason|retry_count|operation|duration_ms|latency_ms)/u;
+function record(value) {
+  try {
+    appendFileSync(destination, `${JSON.stringify({ at: new Date().toISOString(), ...value })}\n`, { mode: 0o600 });
+  } catch {
+    // Diagnostics must not change evaluation behavior.
+  }
+}
+const originalExport = InMemorySpanExporter.prototype.export;
+InMemorySpanExporter.prototype.export = function (spans, callback) {
+  for (const span of spans) {
+    const ids = span.spanContext();
+    record({ kind: 'span', name: span.name, traceId: ids.traceId, spanId: ids.spanId,
+      startTime: span.startTime, endTime: span.endTime, statusCode: span.status.code,
+      attributes: Object.fromEntries(Object.entries(span.attributes).filter(([key]) => allowedAttribute.test(key))) });
+  }
+  return originalExport.call(this, spans, callback);
+};
+const originalSave = InMemorySessionStore.prototype.save;
+InMemorySessionStore.prototype.save = async function (session) {
+  const result = await originalSave.call(this, session);
+  record({ kind: 'session', sessionId: session.id, turns: session.turns.map((turn) => ({
+    id: turn.id, status: turn.status, traceId: turn.traceId,
+    entries: turn.entries.map((entry) => {
+      if (entry.kind === 'assistant_message') return {
+        kind: entry.kind, modelCallId: entry.modelCallId,
+        contentLength: entry.content?.length ?? 0,
+        toolCalls: entry.toolCalls.map((call) => ({ id: call.id, name: call.name,
+          argumentKeys: Object.keys(call.arguments),
+          ...(typeof call.arguments.path === 'string' ? { path: call.arguments.path } : {}) })),
+      };
+      if (entry.kind === 'tool_result') return {
+        kind: entry.kind, toolCallId: entry.toolCallId, outcome: entry.outcome,
+        code: entry.output?.error?.code ?? entry.output?.code ?? null,
+        path: entry.output?.path ?? null,
+      };
+      return { kind: entry.kind };
+    }),
+  })) });
+  return result;
+};

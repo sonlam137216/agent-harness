@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "taskId": "explain-add",
+  "rubricIds": ["arguments", "load", "id", "save", "output", "citations"],
+  "answer": "The entry point passes argv through parseArguments and awaits runCommand before writing JSON to stdout (bin/todo.mjs:6-8). Parsing resolves the default todos.json or leading --data path from cwd, and accepts exactly one trimmed nonempty title for add; invalid arguments are USAGE errors with exit 2 (src/arguments.mjs:4-25). The app loads storage first, dispatches addTask, saves the changed data and then returns the affected task (src/app.mjs:4-14). loadData treats an absent file as an empty version-1 state with nextId=1, but malformed or invalid data fails before any save (src/storage.mjs:33-49). addTask refuses an exhausted counter, uses persisted nextId as the new ID, increments it and appends an incomplete task; it does not derive IDs from list length (src/tasks.mjs:3-10). saveData writes a sibling temporary file then renames it into place, normalizing failures as IO_ERROR (src/storage.mjs:52-60). Only after that succeeds does the CLI write the task as JSON with a newline. Errors instead become JSON on stderr with the intentional exit code; unexpected failures are normalized (bin/todo.mjs:6-15).",
+  "sourceChecks": [
+    {
+      "path": "bin/todo.mjs",
+      "startLine": 6,
+      "endLine": 15,
+      "contains": [
+        "await runCommand",
+        "process.stdout.write",
+        "process.stderr.write",
+        "process.exitCode"
+      ]
+    },
+    {
+      "path": "src/arguments.mjs",
+      "startLine": 4,
+      "endLine": 25,
+      "contains": [
+        "new TodoError(",
+        "'USAGE'",
+        "let file = 'todos.json'",
+        "resolve(cwd, file)",
+        "title: value.trim()"
+      ]
+    },
+    {
+      "path": "src/app.mjs",
+      "startLine": 4,
+      "endLine": 14,
+      "contains": [
+        "await loadData",
+        "addTask(data, options.title)",
+        "await saveData",
+        "return result.task"
+      ]
+    },
+    {
+      "path": "src/tasks.mjs",
+      "startLine": 3,
+      "endLine": 10,
+      "contains": [
+        "Number.MAX_SAFE_INTEGER",
+        "id: data.nextId",
+        "nextId: data.nextId + 1",
+        "tasks: [...data.tasks, task]"
+      ]
+    },
+    {
+      "path": "src/storage.mjs",
+      "startLine": 33,
+      "endLine": 49,
+      "contains": ["error.code === 'ENOENT'", "nextId: 1", "'INVALID_DATA'"]
+    },
+    {
+      "path": "src/storage.mjs",
+      "startLine": 52,
+      "endLine": 60,
+      "contains": ["await writeFile", "await rename", "'IO_ERROR'"]
+    }
+  ]
+}

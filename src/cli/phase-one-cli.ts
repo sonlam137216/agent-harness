@@ -130,9 +130,10 @@ Options:
   --model-timeout <s>   Seconds one model call may take, retries included (default: 600)
   --max-iterations <n>  Model calls per turn (default: ${DEFAULT_CLI_MAX_ITERATIONS}, max: ${MAX_CLI_ITERATIONS})
   --context-window <n>  Context window estimate (default by provider: anthropic 200000,
-                        openai 128000, ollama 32768; configure for your model)
-  --output-reserve <n>  Maximum output tokens per model call (default: 16384 for anthropic
-                        and openai, 4096 for ollama)
+                        openai 128000, ollama 32768, 100milionseek 198000;
+                        configure for your model)
+  --output-reserve <n>  Maximum output tokens per model call (default: 16384 for anthropic,
+                        openai and 100milionseek, 4096 for ollama)
   --rules-directory <p> Workspace-relative directory for AGENTS.md scope (default: .)
   --retrieval-root <p>  Opt in to lexical code context within this root (repeatable, max 8)
   --retrieval-tokens <n> Optional code context cap (default: 4096; requires a root)
@@ -170,6 +171,8 @@ Environment:
                          acp defaults to stderr and never writes spans to stdout
   OPENAI_API_KEY         Required by the OpenAI sampler
   OPENAI_BASE_URL        Optional OpenAI API base URL
+  HMS_API_KEY            Required by the 100milionseek sampler
+  HMS_BASE_URL           Optional 100milionseek API base URL (default: https://100milionseek.top/v1)
   ANTHROPIC_API_KEY      Required by the Anthropic sampler
   ANTHROPIC_BASE_URL     Optional Anthropic API base URL
   OLLAMA_BASE_URL        Ollama base URL (default: http://localhost:11434)`;

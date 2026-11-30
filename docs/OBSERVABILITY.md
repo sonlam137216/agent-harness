@@ -1,5 +1,15 @@
 # Observability and Tracing Architecture
 
+## Coding evaluation
+
+The development coding driver reuses the CLI's session/turn/model/tool spans and retains
+their IDs in each trial report. It adds one `coding.grade` span around post-run Seatbelt
+grading, linked to the completed session span, with session/turn/task IDs, normalized
+success/failure and duration. Grading command spans nest beneath it. No model calls or
+tool spans are duplicated. Reports keep model execution separate from test correctness;
+raw sessions and test outputs are explicit local artifacts, never trace attributes or
+provider payload logs. Failed and cancelled trials remain report entries.
+
 ## Phase 12 protocol
 
 In `acp` mode stdout carries only JSON-RPC, and spans are exported to stderr as one JSON
@@ -308,6 +318,11 @@ sampling.retryable
 ```
 
 AgentLoop owns the canonical `model.sample` span for normal loop sampling and records runtime correlation, model, latency, normalized usage, stop reason, and outcome. Each provider adapter enriches that active span with its provider name and `retry_count`; hosted adapters also record the provider request ID when returned. Adapters do not create duplicate model spans. Do not record API keys, authorization headers, complete prompts, tool arguments, raw response bodies, or raw model failures by default.
+
+The Chat Completions adapter sets `provider=100milionseek`, `retry_count` and
+`provider.request_id` from `x-request-id` when present. Usage uses `prompt_tokens`
+and `completion_tokens`; optional cached/reasoning counts are subsets, not added
+to those totals. Quota error bodies, API keys and endpoint overrides are not traced.
 
 Context compaction owns a separate `model.sample` for each real summary call, nested under
 `context.build → compaction`. It carries a fresh `model_call.id`, the current session/turn IDs,

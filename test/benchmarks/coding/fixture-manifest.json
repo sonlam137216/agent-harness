@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "fixtureVersion": "1.0.0",
+  "digestAlgorithm": "sha256(JSON.stringify(files)); files sorted by path, UTF-8",
+  "sha256": "8ddce045c2b449d83db50d48a75af2037a745669de3c4dcabff81587e31e8bb5",
+  "files": [
+    {
+      "path": ".gitignore",
+      "sha256": "66eb856ce1520fbe3da4dce68c231e7d2af1f26cd4d317725c202e2d1cdcdea8"
+    },
+    {
+      "path": "bin/todo.mjs",
+      "sha256": "59e464bc63da00ec5b047de6ab0c449b002c261609c3ddeb6e3f9bbcdb2d5ea4"
+    },
+    {
+      "path": "package.json",
+      "sha256": "ed4166f1b4d8e467fa65aaf4c04e082985186985fb5c6438382f0d4b9877bec4"
+    },
+    {
+      "path": "src/app.mjs",
+      "sha256": "e1f6cabe3c0d721edbcec5b57b58ae56e94c0475d8255aa31a10b77afa25acf4"
+    },
+    {
+      "path": "src/arguments.mjs",
+      "sha256": "b8375845174cdc0545e81d83109c1558947295aa4d7cd61895cd74638e301b44"
+    },
+    {
+      "path": "src/errors.mjs",
+      "sha256": "58aa4873bf8987a159fc49e7e782ea6b55722f87373e0856c31497f1e1d4df0b"
+    },
+    {
+      "path": "src/storage.mjs",
+      "sha256": "f45c1af6952ae82b80e1dc58161c4567fabbce1eedc4029832df782dfe38a061"
+    },
+    {
+      "path": "src/tasks.mjs",
+      "sha256": "d89a50689e9fde27adf0f742ead5f030fdae7b0c9edf5142fb4e8f1a2dc89baf"
+    },
+    {
+      "path": "test/regression.node.mjs",
+      "sha256": "ee8bfb7ffdf616f1a20363071a709d73a61d38d2a87d60d0eccde0b25ce63901"
+    }
+  ],
+  "variants": {
+    "base-v1": "8ddce045c2b449d83db50d48a75af2037a745669de3c4dcabff81587e31e8bb5",
+    "duplicate-id-v1": "289d71618617c6d1a91560916a852e12d2d6e1a126d58656f07c137fdd5c3f47"
+  },
+  "publicRegressionCount": 45,
+  "acceptanceCount": 4
+}

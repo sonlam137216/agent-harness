@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "path": "src/tasks.mjs",
+  "before": "const task = { id: data.nextId, title, completed: false };",
+  "after": "const task = { id: data.tasks.length + 1, title, completed: false };",
+  "beforeSha256": "d89a50689e9fde27adf0f742ead5f030fdae7b0c9edf5142fb4e8f1a2dc89baf",
+  "afterSha256": "adb4b5fdeb07844db0dccaa42366f45bcfd2748664ec86a42d1a4e5a8f81ed75"
+}

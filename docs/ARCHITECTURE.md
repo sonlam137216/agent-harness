@@ -164,6 +164,31 @@ configuration.
 
 ### Phase 7.1 benchmark decision
 
+Evaluation publication lives in `evals/` (protocol, walkthrough, fixture plans and reviewed
+result snapshots), linked from the root README. Executable drivers remain under
+`test/benchmarks/`; `.eval-runs/` holds ignored local output. Published reports retain their
+generated outcomes and provenance, with interpretation in a separate review. This adds no
+production subsystem, interfaces or runtime tracing. The first coding-evaluation slice is
+a standalone, dependency-free Todo CLI fixture under `evals/fixtures/todo-cli/`, with
+JSON persistence and process-level `node:test` regression checks. Its application filesystem
+access belongs to that sample project, never to harness Runtime or tools. Root validation
+runs its tests separately from Vitest. Fixture tests produce TAP output; they create no
+harness session/model/tool calls and need no new runtime spans. The next development-tooling
+slice under `test/benchmarks/coding/` pins an explicit fixture allowlist by hash, defines two
+tasks, and verifies trusted base/seed/reference variants in fresh temporary copies. Task
+rubrics, reference answers/edits and acceptance tests stay outside those copies. The offline
+verifier executes only repository-owned fixtures; it is not a model trial runner and must not
+be used to execute model-edited artifacts. A separate opt-in live coding driver composes
+`runPhaseOneCli` over the same pinned task copies. Read-only tasks expose no writers;
+`--edit` enables the existing writers for the fix task with ask-mode path-scoped approval.
+The pilot offers no agent command tool. After model execution ends, a development evaluator
+uses `SeatbeltCommandRunner` to run unchanged public regressions and separate acceptance
+tests with the submission readable but not writable, private credentials/environment and
+network denied. Reports retain execution and correctness separately, including failed runs,
+scope/integrity checks, patches, local session/test artifacts and existing correlation spans.
+Unsupported sandbox hosts fail before spending a fix-task model call; there is no unsandboxed
+fallback. No production dependency, agent-loop or permission-engine change is needed.
+
 Exploration measurement is development tooling under `test/benchmarks/exploration`,
 not a new production subsystem. It composes the existing read-only CLI, Sampler,
 SessionRuntime and in-memory tracing against a hashed, bounded source fixture.
@@ -425,6 +450,7 @@ src/model/
 ├── sampler.interface.ts
 ├── sampling-types.ts
 └── providers/
+    ├── hundred-milion-seek-chat-sampler.ts
     ├── anthropic-messages-sampler.ts
     ├── ollama-chat-sampler.ts
     └── openai-responses-sampler.ts
@@ -462,6 +488,16 @@ Phase 1 includes concrete adapters for the OpenAI Responses API, Anthropic Messa
 The portable transcript contract remains provider-neutral; Phase 2 adds only the optional output-token limit needed for budget enforcement. One intentionally deferred interoperability boundary is provider-owned opaque continuation data, such as reasoning items that some model modes require to be replayed verbatim. The harness neither leaks those wire items into Session nor adds stateful provider-response chaining. Support for such modes requires a separate provider-neutral continuation design before it is enabled.
 
 Add another adapter only when it is actually needed; do not scaffold placeholder provider files.
+
+The `100milionseek` provider adds `HundredMilionSeekChatSampler` for exploration evals,
+using the service's OpenAI-compatible `/v1/chat/completions` endpoint (not Responses).
+It maps standard chat messages, function calls/results, `max_tokens`, usage and stop
+reasons inside Model, with non-streaming transport and the existing cancellation,
+bounded retry and sanitized-error helpers. `daily_quota_exceeded` is non-retryable;
+temporary session limits and upstream failures use bounded retries. The CLI factory
+reads `HMS_API_KEY` and optional `HMS_BASE_URL`; the benchmark uses that same factory.
+No SDK, Runtime, Tools, Session or continuation-state change is required. Modes
+requiring opaque reasoning replay remain outside the portable transcript contract.
 
 ---
 

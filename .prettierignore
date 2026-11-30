@@ -1,0 +1,4 @@
+# Published machine-generated reports retain their original bytes and SHA-256.
+evals/results/**/report.json
+evals/results/**/diagnostics-summary.json
+.eval-runs/

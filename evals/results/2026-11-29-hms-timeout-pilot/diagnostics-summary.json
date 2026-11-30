@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 1,
+  "method": "Extracted from local best-effort InMemorySpanExporter and InMemorySessionStore observation. No prompts, responses, tools or runtime results were altered. Raw diagnostic logs remain local.",
+  "reportCreatedAt": "2026-11-29T16:09:23.329Z",
+  "correlation": {
+    "sessionId": "fd7c65ea-39d5-4d0f-9c44-3a7dc28c21da",
+    "turnId": "f3c3952a-bcc1-45bc-bdd5-7e5368f026f2",
+    "traceId": "2356b8aaaef4e45ee4e8f48db1d954e7"
+  },
+  "modelCalls": [
+    {
+      "at": "2026-11-29T16:06:17.524Z",
+      "kind": "span",
+      "name": "model.sample",
+      "traceId": "2356b8aaaef4e45ee4e8f48db1d954e7",
+      "spanId": "84168d013c1c7fbd",
+      "startTime": [
+        1795968263,
+        324000000
+      ],
+      "endTime": [
+        1795968377,
+        524320958
+      ],
+      "statusCode": 0,
+      "attributes": {
+        "session.id": "fd7c65ea-39d5-4d0f-9c44-3a7dc28c21da",
+        "turn.id": "f3c3952a-bcc1-45bc-bdd5-7e5368f026f2",
+        "model_call.id": "2ac1a0b4-d3ec-46cc-897c-f4778d5c54d2",
+        "loop.iteration": 1,
+        "retry_count": 0,
+        "success": true,
+        "input_tokens": 3204,
+        "output_tokens": 87,
+        "stop_reason": "tool_calls",
+        "latency_ms": 114200.2615
+      }
+    },
+    {
+      "at": "2026-11-29T16:09:23.323Z",
+      "kind": "span",
+      "name": "model.sample",
+      "traceId": "2356b8aaaef4e45ee4e8f48db1d954e7",
+      "spanId": "00b6318968ec0983",
+      "startTime": [
+        1795968377,
+        582000000
+      ],
+      "endTime": [
+        1795968563,
+        323827500
+      ],
+      "statusCode": 2,
+      "attributes": {
+        "session.id": "fd7c65ea-39d5-4d0f-9c44-3a7dc28c21da",
+        "turn.id": "f3c3952a-bcc1-45bc-bdd5-7e5368f026f2",
+        "model_call.id": "e13cea8c-79f2-4f1b-b203-6d44878b28d2",
+        "loop.iteration": 2,
+        "retry_count": 1,
+        "success": false,
+        "error.type": "cancelled",
+        "latency_ms": 185741.81616699998
+      }
+    }
+  ],
+  "contextBuilds": [
+    {
+      "at": "2026-11-29T16:04:23.324Z",
+      "kind": "span",
+      "name": "context.build",
+      "traceId": "2356b8aaaef4e45ee4e8f48db1d954e7",
+      "spanId": "33c8e9e9fa3bc43b",
+      "startTime": [
+        1795968263,
+        321000000
+      ],
+      "endTime": [
+        1795968263,
+        324148833
+      ],
+      "statusCode": 0,
+      "attributes": {
+        "session.id": "fd7c65ea-39d5-4d0f-9c44-3a7dc28c21da",
+        "turn.id": "f3c3952a-bcc1-45bc-bdd5-7e5368f026f2",
+        "model_call.id": "2ac1a0b4-d3ec-46cc-897c-f4778d5c54d2",
+        "context.window_limit": 131072,
+        "context.input_limit": 126976,
+        "context.output_reserve": 4096,
+        "context.baseline_tokens": 11957,
+        "context.total_tokens": 11957,
+        "context.conversation_tokens": 282,
+        "context.token_counter": "utf8-bytes-estimate",
+        "context.tokens_estimated": true,
+        "context.system_tokens": 383,
+        "context.rules_tokens": 10496,
+        "context.skills_tokens": 0,
+        "context.tool_tokens": 764,
+        "context.message_count": 3,
+        "context.system_message_count": 2,
+        "context.conversation_message_count": 1,
+        "context.tool_count": 3,
+        "context.framing_tokens": 32,
+        "context.pruned_results": 0,
+        "context.compaction_applied": false,
+        "context.checkpoint_reused": false,
+        "success": true,
+        "duration_ms": 2.965082999999993
+      }
+    },
+    {
+      "at": "2026-11-29T16:06:17.582Z",
+      "kind": "span",
+      "name": "context.build",
+      "traceId": "2356b8aaaef4e45ee4e8f48db1d954e7",
+      "spanId": "c5a6562182998217",
+      "startTime": [
+        1795968377,
+        580000000
+      ],
+      "endTime": [
+        1795968377,
+        581220333
+      ],
+      "statusCode": 0,
+      "attributes": {
+        "session.id": "fd7c65ea-39d5-4d0f-9c44-3a7dc28c21da",
+        "turn.id": "f3c3952a-bcc1-45bc-bdd5-7e5368f026f2",
+        "model_call.id": "e13cea8c-79f2-4f1b-b203-6d44878b28d2",
+        "context.window_limit": 131072,
+        "context.input_limit": 126976,
+        "context.output_reserve": 4096,
+        "context.baseline_tokens": 12650,
+        "context.total_tokens": 12650,
+        "context.conversation_tokens": 975,
+        "context.token_counter": "utf8-bytes-estimate",
+        "context.tokens_estimated": true,
+        "context.system_tokens": 383,
+        "context.rules_tokens": 10496,
+        "context.skills_tokens": 0,
+        "context.tool_tokens": 764,
+        "context.message_count": 6,
+        "context.system_message_count": 2,
+        "context.conversation_message_count": 4,
+        "context.tool_count": 3,
+        "context.framing_tokens": 32,
+        "context.pruned_results": 0,
+        "context.compaction_applied": false,
+        "context.checkpoint_reused": false,
+        "success": true,
+        "duration_ms": 1.2158329999947455
+      }
+    }
+  ],
+  "toolCalls": [
+    {
+      "at": "2026-11-29T16:06:17.531Z",
+      "kind": "span",
+      "name": "tool.execute",
+      "traceId": "2356b8aaaef4e45ee4e8f48db1d954e7",
+      "spanId": "5decc9a4d6344287",
+      "startTime": [
+        1795968377,
+        526000000
+      ],
+      "endTime": [
+        1795968377,
+        530363500
+      ],
+      "statusCode": 2,
+      "attributes": {
+        "session.id": "fd7c65ea-39d5-4d0f-9c44-3a7dc28c21da",
+        "turn.id": "f3c3952a-bcc1-45bc-bdd5-7e5368f026f2",
+        "model_call.id": "2ac1a0b4-d3ec-46cc-897c-f4778d5c54d2",
+        "tool_call.id": "call-474cc9ed-96b2-408f-8c13-e05b2497a60b",
+        "tool.name": "read_file",
+        "success": false,
+        "tool.result_outcome": "error",
+        "error.type": "tool_reported_error",
+        "duration_ms": 3.9718340000108583
+      }
+    },
+    {
+      "at": "2026-11-29T16:06:17.580Z",
+      "kind": "span",
+      "name": "tool.execute",
+      "traceId": "2356b8aaaef4e45ee4e8f48db1d954e7",
+      "spanId": "5b7703c6cf00c8ec",
+      "startTime": [
+        1795968377,
+        527000000
+      ],
+      "endTime": [
+        1795968377,
+        580124208
+      ],
+      "statusCode": 0,
+      "attributes": {
+        "session.id": "fd7c65ea-39d5-4d0f-9c44-3a7dc28c21da",
+        "turn.id": "f3c3952a-bcc1-45bc-bdd5-7e5368f026f2",
+        "model_call.id": "2ac1a0b4-d3ec-46cc-897c-f4778d5c54d2",
+        "tool_call.id": "call-16643c1d-fb2e-4996-b251-939e803b53de",
+        "tool.name": "search_text",
+        "success": true,
+        "tool.result_outcome": "success",
+        "duration_ms": 53.108583000008366
+      }
+    }
+  ],
+  "terminalSession": {
+    "at": "2026-11-29T16:09:23.325Z",
+    "kind": "session",
+    "sessionId": "fd7c65ea-39d5-4d0f-9c44-3a7dc28c21da",
+    "turns": [
+      {
+        "id": "f3c3952a-bcc1-45bc-bdd5-7e5368f026f2",
+        "status": "cancelled",
+        "traceId": "2356b8aaaef4e45ee4e8f48db1d954e7",
+        "entries": [
+          {
+            "kind": "user_message"
+          },
+          {
+            "kind": "assistant_message",
+            "modelCallId": "2ac1a0b4-d3ec-46cc-897c-f4778d5c54d2",
+            "contentLength": 0,
+            "toolCalls": [
+              {
+                "id": "call-474cc9ed-96b2-408f-8c13-e05b2497a60b",
+                "name": "read_file",
+                "argumentKeys": [
+                  "path"
+                ],
+                "path": "."
+              },
+              {
+                "id": "call-16643c1d-fb2e-4996-b251-939e803b53de",
+                "name": "search_text",
+                "argumentKeys": [
+                  "query"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "tool_result",
+            "toolCallId": "call-474cc9ed-96b2-408f-8c13-e05b2497a60b",
+            "outcome": "error",
+            "code": "not_file",
+            "path": null
+          },
+          {
+            "kind": "tool_result",
+            "toolCallId": "call-16643c1d-fb2e-4996-b251-939e803b53de",
+            "outcome": "success",
+            "code": null,
+            "path": null
+          }
+        ]
+      }
+    ]
+  },
+  "limitations": [
+    "Retry cause/status is not captured.",
+    "No provider payloads, headers, environment values, source contents or raw exception messages were logged.",
+    "A successful search can inspect files even when full-file read coverage is zero."
+  ]
+}

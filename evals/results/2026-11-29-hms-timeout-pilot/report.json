@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-11-29T16:09:23.329Z",
+  "mode": "live",
+  "provenance": {
+    "revision": "642f2db526afe08bb4e9a94f370d16f26ec60e8c",
+    "dirty": true,
+    "node": "v26.13.1",
+    "platform": "darwin",
+    "taskSetVersion": 1,
+    "taskSetSha256": "4d165a7f6abe24504cf41cafa6d5b7a5b35796e0e64346dffd6c3de1a9fc1fe5",
+    "fixtureSha256": "7c2b4f26c554ff9fcf9f8098c093717fc61ff48459384e4d9bdbe2d08aca6855",
+    "fixtureFiles": [
+      {
+        "path": "AGENTS.md",
+        "sha256": "51ebab58cba7acadfc48323a63f6077b16d7736b472cbd3a0a5e9ef8ea7ddba1"
+      },
+      {
+        "path": "src/context/context-builder.ts",
+        "sha256": "609f06afc710c54ce2fb735250c5cda3f928030474d7d7c77487d10dbf1d3fe8"
+      },
+      {
+        "path": "src/context/context-source.ts",
+        "sha256": "c8b99f716806864425578b0196f588a8be59439b0f322049d6a589f6b8f7f5dd"
+      },
+      {
+        "path": "src/permissions/permission-engine.ts",
+        "sha256": "5d4ac85234512e81a501cfb28a0f2b67059c1a17f5195cfd464370556fd8d61b"
+      },
+      {
+        "path": "src/runtime/session-runtime.ts",
+        "sha256": "e705d8266a3c6298ff66c3f402a999f8bfb1899e907fc085296bcf890304ce50"
+      },
+      {
+        "path": "src/session/session-history.ts",
+        "sha256": "b47912bc2f6d5db3451c6c432685869d479d022617a595b3f284146c1bd9f362"
+      },
+      {
+        "path": "src/skills/skill-selector.ts",
+        "sha256": "5a6f16cec05bc888370da9c944da880e57f890ad6c22ae85bd374477aa178075"
+      },
+      {
+        "path": "src/skills/skills-source.ts",
+        "sha256": "d2876ab9461993a06a41b7af481f2987e5d0165884fd71922db9d91f85fe4826"
+      },
+      {
+        "path": "src/tools/builtin/search-text.tool.ts",
+        "sha256": "263c86f40353aa41a7fa3ad519874525474781167e16d3dfc115aa4eef79f9d9"
+      },
+      {
+        "path": "src/tools/tool-bridge.ts",
+        "sha256": "be1854b0fc846e8133ab4c2f141ec48f5dd0f8d6f43bcd28e42f23c0f9f57732"
+      },
+      {
+        "path": "src/workspace/local-file-system.ts",
+        "sha256": "3fd1bc04f8aaae60bd85e6b9ba5b7563815a4f57b3f26aa55c439e13f6ce4296"
+      },
+      {
+        "path": "test/context/context-engine.test.ts",
+        "sha256": "d10f4f19407658c1231ada5efbbc3380a807b602d522dbfbdacf44375c602d73"
+      },
+      {
+        "path": "test/mcp/mcp.test.ts",
+        "sha256": "b1f97c23716253518a2b622422eba7dd360658378d496973ba8887a0639ee3c5"
+      },
+      {
+        "path": "test/permissions/permission-engine.test.ts",
+        "sha256": "f33555adbd5c5bcce37d3d680f5cd813c061ae7d7659ceb9e76f6116635ae984"
+      },
+      {
+        "path": "test/session/file-session-store.test.ts",
+        "sha256": "49fff20f513aff2520acb5b8fa6b018c3dbd7a7bfc089ece82d71bec10b6fc58"
+      },
+      {
+        "path": "test/skills/skills-source.test.ts",
+        "sha256": "d91b894f763ca44ea9c32c199a90df841de91d85b1970ec7e1a7afea00a93a5f"
+      },
+      {
+        "path": "test/tools/search-text-tool.test.ts",
+        "sha256": "f852f79b620a0f14b3b95591078f1a2c18dae6f8c88c6b8a289cd4069a4049c8"
+      },
+      {
+        "path": "test/workspace/local-file-system.test.ts",
+        "sha256": "37393df79efc058fb6e5bcac8d55eecdd9fba5b518abbe4e808e4189e183dcee"
+      }
+    ]
+  },
+  "configuration": {
+    "provider": "100milionseek",
+    "modelId": "deepseek-v4.1-flash-free",
+    "contextBudget": {
+      "windowTokens": 131072,
+      "outputReserveTokens": 4096
+    },
+    "repeats": 1,
+    "timeoutMs": 300000,
+    "taskIds": [
+      "deny-precedence"
+    ],
+    "retrieval": false,
+    "retrievalOptions": null,
+    "skills": "none in fixture",
+    "mcp": false,
+    "permissionMode": "auto",
+    "customEndpoint": false
+  },
+  "summary": {
+    "plannedRuns": 1,
+    "completedRuns": 0,
+    "failedRuns": 1,
+    "skippedRuns": 0,
+    "measuredCompletedRuns": 0,
+    "mediansForCompletedRuns": {
+      "estimatedRequestTokens": null,
+      "readFileCalls": null,
+      "elapsedMs": null,
+      "reportedInputTokens": null
+    },
+    "quality": "pending_human_review",
+    "savings": null
+  },
+  "runs": [
+    {
+      "taskId": "deny-precedence",
+      "repeat": 1,
+      "outcome": "cancelled",
+      "failure": "timeout",
+      "elapsedMs": 300011.25412500004,
+      "correlation": {
+        "sessionId": "fd7c65ea-39d5-4d0f-9c44-3a7dc28c21da",
+        "turnId": "f3c3952a-bcc1-45bc-bdd5-7e5368f026f2",
+        "traceId": "2356b8aaaef4e45ee4e8f48db1d954e7"
+      },
+      "sampling": {
+        "attempts": 2,
+        "estimatedRequestTokens": 24607,
+        "counter": "utf8-bytes-estimate",
+        "providerUsage": {
+          "inputTokens": 3204,
+          "outputTokens": 87,
+          "cachedInputTokens": null,
+          "responseCount": 1,
+          "complete": false,
+          "note": "Normalized usage from returned responses, including compaction. Failed transport attempts and provider-internal retries may have unreported usage; this is not a billing ledger."
+        }
+      },
+      "metrics": {
+        "available": true,
+        "contextBuilds": 2,
+        "failedContextBuilds": 0,
+        "retrieval": {
+          "scans": 0,
+          "consideredFiles": 0,
+          "bytesRead": 0,
+          "partialScans": 0,
+          "partialReasons": {},
+          "selectionLimits": {},
+          "cacheHits": 0,
+          "selectedItems": 0,
+          "selectedFiles": 0,
+          "selectedTokens": 0,
+          "scanDurationMs": 0
+        },
+        "estimatedSourceTokens": {
+          "system": 766,
+          "conversation": 1257,
+          "tool": 1528,
+          "rules": 20992,
+          "skills": 0,
+          "memory": 0,
+          "retrieval": 0
+        },
+        "estimatedFramingTokens": 64,
+        "estimatedBuiltContextTokens": 24607,
+        "toolCalls": {
+          "read_file": 1,
+          "search_text": 1,
+          "list_files": 0
+        },
+        "toolFailures": 1,
+        "filesystemReadAttempts": 21,
+        "filesystemReadSuccesses": 20,
+        "filesystemBytesRead": 171339,
+        "directoryListAttempts": 22,
+        "iterations": 2,
+        "compactionModelCalls": 0
+      },
+      "evidenceFileReads": {
+        "expected": [
+          "src/permissions/permission-engine.ts",
+          "test/permissions/permission-engine.test.ts"
+        ],
+        "read": [],
+        "fraction": 0
+      },
+      "quality": {
+        "status": "pending_human_review",
+        "rubric": [
+          "Deny wins over ask and allow.",
+          "Always-approve does not override an explicit deny.",
+          "Cite a relevant test."
+        ],
+        "note": "File-read coverage does not establish answer correctness or complete evidence coverage."
+      },
+      "answer": null
+    }
+  ]
+}

@@ -207,6 +207,16 @@ describe('Phase 1 CLI', () => {
   it('fills an unset budget half from the provider defaults', () => {
     expect(
       parsePhaseOneCliArguments(
+        ['--provider', '100milionseek', '--model', 'deepseek-v4.1-flash-free', 'x'],
+        {},
+        '/workspace',
+      ),
+    ).toMatchObject({
+      provider: '100milionseek',
+      config: { contextBudget: { windowTokens: 198_000, outputReserveTokens: 16_384 } },
+    });
+    expect(
+      parsePhaseOneCliArguments(
         ['--provider', 'anthropic', '--model', 'm', '--context-window', '100000', 'x'],
         {},
         '/workspace',

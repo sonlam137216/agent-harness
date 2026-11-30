@@ -88,7 +88,11 @@ async function main(): Promise<void> {
         permissionMode: 'auto',
         customEndpoint:
           options.mode === 'live' &&
-          process.env[`${options.provider!.toUpperCase()}_BASE_URL`] !== undefined,
+          process.env[
+            options.provider === '100milionseek'
+              ? 'HMS_BASE_URL'
+              : `${options.provider!.toUpperCase()}_BASE_URL`
+          ] !== undefined,
       },
       summary: {
         plannedRuns: tasks.length * options.repeats,

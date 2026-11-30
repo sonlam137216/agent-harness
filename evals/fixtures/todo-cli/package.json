@@ -1,0 +1,13 @@
+{
+  "name": "todo-cli-eval-fixture",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node bin/todo.mjs",
+    "test": "node --test test/regression.node.mjs"
+  }
+}

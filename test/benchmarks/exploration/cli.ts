@@ -1,6 +1,10 @@
 import { resolve } from 'node:path';
 import { validateBudget } from '../../../src/context/context-budget.js';
-import { isModelProvider, type ModelProvider } from '../../../src/model/create-sampler.js';
+import {
+  isModelProvider,
+  MODEL_PROVIDERS,
+  type ModelProvider,
+} from '../../../src/model/create-sampler.js';
 import { explorationTasks } from './tasks.js';
 
 export const BENCHMARK_HELP = `Exploration benchmark (scripted by default; no credentials needed)
@@ -8,7 +12,7 @@ export const BENCHMARK_HELP = `Exploration benchmark (scripted by default; no cr
   node dist/test/benchmarks/exploration/main.js [options]
 
   --live                 Use an actual model (requires --provider and --model)
-  --provider <name>       openai / anthropic / ollama; only with --live
+  --provider <name>       ${MODEL_PROVIDERS.join(' / ')}; only with --live
   --model <id>            Explicit live model ID
   --repository <path>     Source repository (default: current directory)
   --task <id>             Run one task; otherwise run all ten

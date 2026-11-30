@@ -1,6 +1,7 @@
 import { resolve } from 'node:path';
 import { InMemorySpanExporter } from '@opentelemetry/sdk-trace-base';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { createSampler } from '../../../src/model/create-sampler.js';
 import {
   createModelCallId,
   createSessionId,
@@ -275,6 +276,16 @@ describe('exploration baseline', () => {
   });
 
   it('requires live opt-in and rejects ambiguous or unbounded configurations', () => {
+    expect(
+      parseBenchmarkArguments(
+        ['--live', '--provider', '100milionseek', '--model', 'deepseek-v4.1-flash-free'],
+        '.',
+      ),
+    ).toMatchObject({
+      mode: 'live',
+      provider: '100milionseek',
+      modelId: 'deepseek-v4.1-flash-free',
+    });
     expect(parseBenchmarkArguments([], '.')).toMatchObject({ mode: 'scripted', repeats: 1 });
     expect(
       parseBenchmarkArguments(['--live', '--provider', 'ollama', '--model', 'test'], '.'),
@@ -294,5 +305,82 @@ describe('exploration baseline', () => {
     expect(median([])).toBeNull();
     expect(median([4, 1, 2])).toBe(2);
     expect(median([4, 1, 2, 3])).toBe(2.5);
+  });
+
+  it('runs a 100milionseek tool round trip through the eval composition with mocked HTTP', async () => {
+    const task = explorationTasks[1]!;
+    const fetch = vi.fn<typeof globalThis.fetch>().mockImplementation((_url, init) => {
+      const body = JSON.parse(init!.body as string) as {
+        messages: { role: string; content: string; tool_call_id?: string }[];
+      };
+      const toolResult = body.messages.find((message) => message.role === 'tool');
+      if (toolResult !== undefined) {
+        expect(toolResult.tool_call_id).toBe('call_eval');
+        expect(toolResult.content).toContain('PermissionEngine');
+        expect(toolResult.content).toContain('success');
+      }
+      return Promise.resolve(
+        Response.json({
+          choices: [
+            {
+              message:
+                toolResult === undefined
+                  ? {
+                      role: 'assistant',
+                      content: null,
+                      tool_calls: [
+                        {
+                          id: 'call_eval',
+                          type: 'function',
+                          function: {
+                            name: 'read_file',
+                            arguments: JSON.stringify({ path: task.evidence[0] }),
+                          },
+                        },
+                      ],
+                    }
+                  : {
+                      role: 'assistant',
+                      content:
+                        'Deny rules take precedence. See src/permissions/permission-engine.ts.',
+                    },
+              finish_reason: toolResult === undefined ? 'tool_calls' : 'stop',
+            },
+          ],
+          usage: { prompt_tokens: 20, completion_tokens: 5 },
+        }),
+      );
+    });
+    vi.stubGlobal('fetch', fetch);
+    try {
+      const result = await runBenchmarkTask({
+        ...fixture,
+        task,
+        sampler: createSampler({
+          provider: '100milionseek',
+          environment: { HMS_API_KEY: 'hms-test' },
+        }),
+        modelId: 'deepseek-v4.1-flash-free',
+        mode: 'live',
+        repeat: 1,
+        contextBudget: { windowTokens: 131_072, outputReserveTokens: 4096 },
+        timeoutMs: 10_000,
+        includeAnswers: true,
+      });
+      expect(result.outcome).toBe('completed');
+      expect(result.metrics?.toolCalls.read_file).toBe(1);
+      expect(result.sampling.providerUsage).toMatchObject({
+        inputTokens: 40,
+        outputTokens: 10,
+        complete: true,
+      });
+      expect(result.quality.status).toBe('pending_human_review');
+      expect(result.evidenceFileReads.fraction).toBe(0.5);
+      expect(result.answer).toContain('Deny rules');
+      expect(fetch).toHaveBeenCalledTimes(2);
+      expect(JSON.stringify(result)).not.toContain('hms-test');
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });

@@ -85,6 +85,16 @@ cancellation/deadlines propagate. An internal scan timeout returns partial cover
 
 ## Run the benchmark
 
+The [evaluation hub](../evals/README.md) indexes the protocol and published results.
+The [Vietnamese walkthrough](../evals/WALKTHROUGH.md) gives ordered commands and pass criteria.
+Keep local runs in ignored `.eval-runs/`; publish reviewed snapshots with a separate
+interpretation under `evals/results/`. The Todo CLI base fixture and its public Node
+regression suite are implemented (`pnpm test:fixture:todo`). The first two coding tasks,
+deterministic bug seed, references and separate acceptance suite have an offline verifier
+(`pnpm verify:coding-tasks`). The opt-in coding pilot driver composes the existing CLI with
+exact-path write approval and post-run Seatbelt grading. Fixture/task-pack verification and
+scripted runner tests do not measure live model coding ability; reviewed pilot reports do.
+
 From the repository root:
 
 ```sh
@@ -105,8 +115,9 @@ node dist/test/benchmarks/exploration/main.js --live \
   --repeats 3 --include-answers --output /tmp/exploration-live.json
 ```
 
-OpenAI and Anthropic are supported through the existing Sampler factory and its
-environment configuration. No new provider API or dependency is added. A live run
+OpenAI, Anthropic and `100milionseek` are supported through the shared Sampler factory
+and its environment configuration. For DeepSeek eval commands using `HMS_API_KEY`,
+see [Model Providers](MODEL-PROVIDERS.md#100milionseek-deepseek). A live run
 sends fixture evidence to the selected model; it can consume provider usage.
 `--provider` and `--model` are rejected without `--live`. No live provider was
 invoked to implement this slice.

@@ -2,8 +2,9 @@ import type { Sampler } from './sampler.interface.js';
 import { AnthropicMessagesSampler } from './providers/anthropic-messages-sampler.js';
 import { OllamaChatSampler } from './providers/ollama-chat-sampler.js';
 import { OpenAIResponsesSampler } from './providers/openai-responses-sampler.js';
+import { HundredMilionSeekChatSampler } from './providers/hundred-milion-seek-chat-sampler.js';
 
-export const MODEL_PROVIDERS = ['openai', 'anthropic', 'ollama'] as const;
+export const MODEL_PROVIDERS = ['openai', 'anthropic', 'ollama', '100milionseek'] as const;
 export type ModelProvider = (typeof MODEL_PROVIDERS)[number];
 
 /**
@@ -16,6 +17,7 @@ export const PROVIDER_CONTEXT_DEFAULTS: Readonly<
   anthropic: { windowTokens: 200_000, outputReserveTokens: 16_384 },
   openai: { windowTokens: 128_000, outputReserveTokens: 16_384 },
   ollama: { windowTokens: 32_768, outputReserveTokens: 4_096 },
+  '100milionseek': { windowTokens: 198_000, outputReserveTokens: 16_384 },
 };
 
 export interface CreateSamplerOptions {
@@ -46,6 +48,11 @@ export function isModelProvider(value: string): value is ModelProvider {
 export function createSampler(options: CreateSamplerOptions): Sampler {
   const environment = options.environment;
   switch (options.provider) {
+    case '100milionseek':
+      return new HundredMilionSeekChatSampler({
+        apiKey: credential(environment, 'HMS_API_KEY'),
+        ...(environment.HMS_BASE_URL === undefined ? {} : { baseUrl: environment.HMS_BASE_URL }),
+      });
     case 'openai':
       return new OpenAIResponsesSampler({
         apiKey: credential(environment, 'OPENAI_API_KEY'),
